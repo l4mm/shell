@@ -1,22 +1,23 @@
 #include<stdlib.h>
 #include<stdio.h>
 #include <string.h>
+#include<unistd.h>
 
 #define MAX_USERINPUT_SIZE 100
 #define MAX_COMMAND_SIZE   100
 #define MAX_ARGS_SIZE      100
 
 void
-get_user_input(char *user_input, char *cmd, char **args)
+get_user_input(char *user_input, char **cmd, char **args)
 {
   size_t size = 0;
   int i = 0;
 
-  getline(&user_input, &size, stdin);
+  fgets(user_input, MAX_USERINPUT_SIZE, stdin);
 
   user_input[strcspn(user_input, "\n")] = 0;
 
-  cmd = strtok(user_input, " ");
+  *cmd = strtok(user_input, " ");
   args[i] = strtok(NULL, " ");
 
   while (args[i] != NULL && i < MAX_ARGS_SIZE)
@@ -24,18 +25,29 @@ get_user_input(char *user_input, char *cmd, char **args)
     ++i;
     args[i] = strtok(NULL, " ");
   }
-  
+
 }
 
 int
 ex_builtin(char *cmd, char **args)
 {
-  if (strcmp(cmd, "exit"))
+  if (strcmp(cmd, "exit") == 0)
   {
     printf("exiting shell...\n");
     exit(0);
   }
-  return 1; // not an built in command
+
+  if (strcmp(cmd, "help") == 0)
+  {
+    printf("SHELL by lam\n\n");
+    printf("this is a simple unix shell implementation using C. Still in developing.\n");
+    printf("commands:\n");
+    printf("help\t\t\tdisplay this help message\n");
+    printf("exit\t\t\texit shell\n");
+    return 0; 
+  }
+
+  return 1;
 }
 
 int
@@ -48,13 +60,18 @@ int
 main(void)
 {
   char user_input[MAX_USERINPUT_SIZE];
-  char cmd[MAX_COMMAND_SIZE];
+  char *cmd;
   char *args[MAX_ARGS_SIZE];
+
+  char cwd[1024];
 
   while (1)
   {
+    getcwd(cwd, sizeof(cwd));
+    printf("in %s\n", cwd);
     printf("-> ");
-    get_user_input(user_input, cmd, args);
+
+    get_user_input(user_input, &cmd, args);
 
     if (ex_builtin(cmd, args) == 1)
     {
