@@ -17,14 +17,39 @@ get_user_input(char *user_input, char *cmd, char *args)
 }
 
 int
+ex_builtin(char *cmd, char *args)
+{
+  if (strcmp(cmd, "exit"))
+  {
+    printf("exiting shell...\n");
+    exit(0);
+  }
+  return 1; // not an built in command
+}
+
+int
+ex_extern(char *cmd, char *args)
+{
+  return 0;
+}
+
+int
 main(void)
 {
   char user_input[MAX_USERINPUT_SIZE];
   char cmd[MAX_COMMAND_SIZE];
   char args[MAX_ARGS_SIZE];
 
-  printf("-> ");
-  get_user_input(user_input, cmd, args);
+  while (1)
+  {
+    printf("-> ");
+    get_user_input(user_input, cmd, args);
+
+    if (ex_builtin(cmd, args) == 1)
+    {
+      ex_extern(cmd, args);
+    }
+  }
 
   return EXIT_SUCCESS;
 }
