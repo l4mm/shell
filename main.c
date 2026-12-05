@@ -65,6 +65,8 @@ main(void)
 
   char cwd[1024];
 
+  printf("welcome to the shell. type 'help' to get started\n");
+
   while (1)
   {
     getcwd(cwd, sizeof(cwd));
