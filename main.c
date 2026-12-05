@@ -47,6 +47,15 @@ ex_builtin(char *cmd, char **args)
     return 0; 
   }
 
+  if (strcmp(cmd, "cd") == 0)
+  {
+    if (args[0] == NULL)
+      printf("expect argument\n");
+    if (chdir(args[0]) != 0)
+      perror("chdir failed");
+    return 0;
+  }
+
   return 1;
 }
 
