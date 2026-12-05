@@ -31,6 +31,7 @@ get_user_input(char *user_input, char **cmd, char **args)
 int
 ex_builtin(char *cmd, char **args)
 {
+  if (cmd == NULL) return 0;
   if (strcmp(cmd, "exit") == 0)
   {
     printf("exiting shell...\n");
