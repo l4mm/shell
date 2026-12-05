@@ -2,6 +2,7 @@
 #include<stdio.h>
 #include <string.h>
 #include<unistd.h>
+#include<sys/wait.h>
 
 #define MAX_USERINPUT_SIZE 100
 #define MAX_COMMAND_SIZE   100
@@ -64,6 +65,18 @@ ex_builtin(char *cmd, char **args)
 int
 ex_extern(char *cmd, char **args)
 {
+  pid_t pid = fork();
+
+  if (pid == 0)
+  {
+    if (execvp(cmd, args - 1) < 0) perror("command failed");
+    exit(0);
+  }
+  else
+  {
+    wait(NULL);
+  }
+
   return 0;
 }
 
