@@ -45,6 +45,7 @@ ex_builtin(char *cmd, char **args)
     printf("commands:\n");
     printf("help\t\t\tdisplay this help message\n");
     printf("exit\t\t\texit shell\n");
+    printf("cd\t\t\tchange current directory\n");
     return 0; 
   }
 
